@@ -1,0 +1,34 @@
+[
+  {
+    "file": "Maple Leaf Rag.m4a",
+    "title": "Maple Leaf Rag",
+    "duration": 125.283265,
+    "license": "Public domain",
+    "author": "Scott Joplin / United States Air Force Band",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Maple_Leaf_Rag_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3"
+  },
+  {
+    "file": "Nocturne Op.9 No.1.m4a",
+    "title": "Nocturne Op.9 No.1",
+    "duration": 337.051042,
+    "license": "CC0",
+    "author": "Frédéric Chopin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:NocturneOp.9No.1InBFlatMinor.mp3"
+  },
+  {
+    "file": "Goldberg Variations Aria.m4a",
+    "title": "Goldberg Variations Aria",
+    "duration": 287.055828,
+    "license": "CC0",
+    "author": "J.S. Bach / Musopen",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bach%2C_Goldberg_Variations%2C_Aria_%28Musopen_version%29.ogg"
+  },
+  {
+    "file": "Israel in Egypt.m4a",
+    "title": "Israel in Egypt",
+    "duration": 147.748571,
+    "license": "Public domain",
+    "author": "G.F. Handel",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Handel_-_Israel_in_Egypt%2C_HWV_54_%28excerpt%29.oga"
+  }
+]

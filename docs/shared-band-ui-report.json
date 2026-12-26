@@ -1,0 +1,22 @@
+{
+  "variant_id": "var_46f3b2efbf04",
+  "band_hint": "同段取片：一条成片的所有镜头都取自各原片的同一时段，并尽量避开原片开头起手段，避免把多条原片的开头拼成一条成片。",
+  "plan_hint": "10镜 × 2条 · 1.5s/镜 · 同段取片",
+  "studio_has_band_hint": true,
+  "plan_hint_has_band": true,
+  "preview_meta": "1080 × 1920\n30 fps\n0:10\n快节奏卡点\n同段取片 5.6–7.6s\n8.0 MB\n♪ sonido original",
+  "timeline_band_text": "同段取片 · 全部 7 个镜头都落在原片的 5.6–7.6s 时段内，已避开开头起手段，不会把多条原片的开头拼成一条成片。",
+  "timeline_shot_count": 7,
+  "first_shot_detail": "5.6s→7.2s · 1.07x · 左滑",
+  "preview_has_band_chip": true,
+  "timeline_has_band_note": true,
+  "dialog_closed": true,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [
+    "GET http://127.0.0.1:8765/api/variants/var_46f3b2efbf04/video?t=1798189484731 :: net::ERR_ABORTED"
+  ],
+  "expected_video_abort": true,
+  "unexpected_failed_requests": [],
+  "ok": true
+}

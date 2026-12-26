@@ -1,0 +1,29 @@
+{
+  "measured_at": "2026-12-25",
+  "scope": "五个主视图的可见界面文案（工作台、素材、成片、音源、合规）",
+  "method": "Chromium 1440×1000，前后使用同一份演示数据快照；读取各视图 innerText 并去除空白字符。标题、计数、音频名等动态数据仍计入，未剔除。工作台素材列表超过 4 条时默认折叠。",
+  "before": {
+    "studio": 1128,
+    "library": 236,
+    "outputs": 191,
+    "audio": 967,
+    "guide": 1089,
+    "total": 3611
+  },
+  "after": {
+    "studio": 305,
+    "library": 94,
+    "outputs": 96,
+    "audio": 323,
+    "guide": 313,
+    "total": 1131
+  },
+  "reduction_percent": {
+    "studio": 73.0,
+    "library": 60.2,
+    "outputs": 49.7,
+    "audio": 66.6,
+    "guide": 71.3,
+    "total": 68.7
+  }
+}

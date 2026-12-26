@@ -1,0 +1,100 @@
+{
+  "layout_desktop": {
+    "innerWidth": 1280,
+    "clientWidth": 1270,
+    "viewportHeight": 900,
+    "scrollbar": 10,
+    "topbarPresent": false,
+    "sidebar": {
+      "left": 0,
+      "right": 268,
+      "top": 0,
+      "bottom": 900,
+      "width": 268,
+      "height": 900
+    },
+    "button": {
+      "left": 16,
+      "right": 251,
+      "top": 840,
+      "bottom": 882,
+      "width": 235,
+      "height": 42
+    },
+    "menu": {
+      "left": 16,
+      "right": 376,
+      "top": 38.609375,
+      "bottom": 830,
+      "width": 360,
+      "height": 791.390625
+    },
+    "settingsBtn": {
+      "left": 293,
+      "right": 359,
+      "top": 779,
+      "bottom": 813,
+      "width": 66,
+      "height": 34
+    },
+    "settingsLabel": "设置",
+    "settingsInMenu": true,
+    "dockSettingsCount": 0,
+    "menuStyleWidth": "360px",
+    "menuOverflowX": 0,
+    "menuPlacement": "above-account",
+    "activeId": "switcherSearchInput"
+  },
+  "native_select_count": 0,
+  "grouped": {
+    "groups": [
+      "美区",
+      "东南亚",
+      "欧洲",
+      "未分组"
+    ],
+    "handles": [
+      "@demo_creator",
+      "@demo_backup",
+      "@alpha_shop",
+      "@demo_shoes",
+      "@beta_shop",
+      "@delta_shop",
+      "@gamma_shop"
+    ]
+  },
+  "flat_recent": [
+    "@demo_creator",
+    "@demo_backup",
+    "@demo_shoes",
+    "@alpha_shop",
+    "@beta_shop",
+    "@gamma_shop",
+    "@delta_shop"
+  ],
+  "layout_mobile": {
+    "innerWidth": 390,
+    "clientWidth": 380,
+    "viewportHeight": 844,
+    "button": {
+      "left": 328,
+      "right": 368,
+      "top": 10,
+      "bottom": 50,
+      "width": 40,
+      "height": 40
+    },
+    "menu": {
+      "left": 12,
+      "right": 368,
+      "top": 58,
+      "bottom": 832,
+      "width": 356,
+      "height": 774
+    },
+    "placement": "below-trigger",
+    "overflowX": 0,
+    "bodyOverflowX": 0
+  },
+  "console_errors": []
+}

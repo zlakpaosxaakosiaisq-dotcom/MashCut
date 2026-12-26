@@ -1,0 +1,150 @@
+{
+  "note": "Synthetic 1080x1920 30fps demo clips; actual speed depends on CPU/GPU, source codecs and selected options.",
+  "single": {
+    "label": "single",
+    "preset": "fast",
+    "audio_mode": "original",
+    "workers": 1,
+    "count": 1,
+    "target_seconds": 10,
+    "wall_seconds": 8.03,
+    "encoder": "libx264",
+    "cpu_count": 8,
+    "variants": [
+      {
+        "status": "done",
+        "duration": 10.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 6792204,
+        "render_seconds": 7.95,
+        "metrics": 1.26
+      }
+    ],
+    "aggregate_realtime_speed": 1.25
+  },
+  "parallel": {
+    "label": "parallel",
+    "preset": "fast",
+    "audio_mode": "original",
+    "workers": 2,
+    "count": 2,
+    "target_seconds": 10,
+    "wall_seconds": 11.82,
+    "encoder": "libx264",
+    "cpu_count": 8,
+    "variants": [
+      {
+        "status": "done",
+        "duration": 10.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 6572468,
+        "render_seconds": 11.7,
+        "metrics": 0.85
+      },
+      {
+        "status": "done",
+        "duration": 10.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 3933536,
+        "render_seconds": 11.68,
+        "metrics": 0.86
+      }
+    ],
+    "aggregate_realtime_speed": 1.69
+  },
+  "story_15": {
+    "label": "story_15",
+    "preset": "story",
+    "audio_mode": "original",
+    "workers": 1,
+    "count": 1,
+    "target_seconds": 15,
+    "wall_seconds": 8.23,
+    "encoder": "libx264",
+    "cpu_count": 8,
+    "variants": [
+      {
+        "status": "done",
+        "duration": 15.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 6868744,
+        "render_seconds": 8.18,
+        "metrics": 1.83
+      }
+    ],
+    "aggregate_realtime_speed": 1.82
+  },
+  "promo_15": {
+    "label": "promo_15",
+    "preset": "promo",
+    "audio_mode": "original",
+    "workers": 1,
+    "count": 1,
+    "target_seconds": 15,
+    "wall_seconds": 11.87,
+    "encoder": "libx264",
+    "cpu_count": 8,
+    "variants": [
+      {
+        "status": "done",
+        "duration": 15.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 6126670,
+        "render_seconds": 11.74,
+        "metrics": 1.28
+      }
+    ],
+    "aggregate_realtime_speed": 1.26
+  },
+  "fast_30": {
+    "label": "fast_30",
+    "preset": "fast",
+    "audio_mode": "original",
+    "workers": 1,
+    "count": 1,
+    "target_seconds": 30,
+    "wall_seconds": 17.23,
+    "encoder": "libx264",
+    "cpu_count": 8,
+    "variants": [
+      {
+        "status": "done",
+        "duration": 30.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 17272709,
+        "render_seconds": 17.14,
+        "metrics": 1.75
+      }
+    ],
+    "aggregate_realtime_speed": 1.74
+  },
+  "library_10": {
+    "label": "library_10",
+    "preset": "fast",
+    "audio_mode": "library",
+    "workers": 1,
+    "count": 1,
+    "target_seconds": 10,
+    "wall_seconds": 6.7,
+    "encoder": "libx264",
+    "cpu_count": 8,
+    "variants": [
+      {
+        "status": "done",
+        "duration": 10.0,
+        "width": 1080,
+        "height": 1920,
+        "filesize": 6812626,
+        "render_seconds": 6.57,
+        "metrics": 1.52
+      }
+    ],
+    "aggregate_realtime_speed": 1.49
+  }
+}

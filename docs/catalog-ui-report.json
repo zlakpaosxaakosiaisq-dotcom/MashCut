@@ -1,0 +1,62 @@
+{
+  "read_count": 50,
+  "first_video_id": "7610000000000000000",
+  "last_video_id": "7610000000000000049",
+  "read_heading": "50 条视频",
+  "discovery_menu_options": [
+    "不分类",
+    "通勤单鞋"
+  ],
+  "native_select_count": 0,
+  "saved_ready_count": 3,
+  "discovery_saved_badges": 3,
+  "library_category_chips": [
+    "全部\n3",
+    "通勤单鞋\n2",
+    "运动鞋\n1"
+  ],
+  "filtered_library_count": 2,
+  "renamed_category_chip": "户外运动\n1",
+  "material_selected_chips": [
+    "通勤单鞋\n2"
+  ],
+  "material_category_chips": [
+    "全部\n3",
+    "通勤单鞋\n2",
+    "户外运动\n1"
+  ],
+  "render_request": {
+    "preset": "fast",
+    "target_duration": 10,
+    "count": 1,
+    "title": "",
+    "audio_mode": "library",
+    "category_ids": [
+      "cat_9ae9e4e373e8"
+    ]
+  },
+  "rendered_count": 1,
+  "timeline_sources": [
+    "原创素材 #0001",
+    "原创素材 #0049",
+    "原创素材 #0001",
+    "原创素材 #0049",
+    "原创素材 #0001",
+    "原创素材 #0049",
+    "原创素材 #0001"
+  ],
+  "timeline_items": 7,
+  "library_chips_after_category_delete": [
+    "全部\n3",
+    "通勤单鞋\n2",
+    "未分类\n1"
+  ],
+  "mobile_overflow_discovery": -10,
+  "mobile_overflow_categories": -10,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "expected_media_aborts": [
+    "GET http://127.0.0.1:33671/api/variants/var_a4fb9b2eb714/video?t=1798261721306 :: net::ERR_ABORTED"
+  ]
+}

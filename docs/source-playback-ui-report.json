@@ -1,0 +1,157 @@
+{
+  "library_cards": 4,
+  "library_play_buttons": 4,
+  "play_button_labels": [
+    "播放素材「示例 · 落日公路」",
+    "播放素材「示例 · 城市夜行」",
+    "播放素材「示例 · 咖啡时刻」",
+    "播放素材「示例 · 运动日常」"
+  ],
+  "first_open_title": "示例 · 落日公路",
+  "first_open_matches_card": true,
+  "first_playback": {
+    "title": "示例 · 落日公路",
+    "src": "/api/sources/src_9fa5cf6ab7cd/video?t=1798261765821",
+    "paused": false,
+    "readyState": 4,
+    "currentTime": 0.413327,
+    "duration": 8,
+    "width": 1080,
+    "height": 1920,
+    "error": null
+  },
+  "details_chips": [
+    "示例素材",
+    "有原声",
+    "未分类",
+    "904.3 KB"
+  ],
+  "details_stats": [
+    "0:08\n时长",
+    "1080×1920\n分辨率",
+    "30 fps\n帧率"
+  ],
+  "details_facts": [
+    "分类\n未分类",
+    "来源\n本机",
+    "授权确认\n12/26 13:09",
+    "入库时间\n12/26 13:09"
+  ],
+  "details_note": "原片预览：仅在本机播放，不修改原文件。",
+  "body_dialog_open": true,
+  "first_playback_later": {
+    "title": "示例 · 落日公路",
+    "src": "/api/sources/src_9fa5cf6ab7cd/video?t=1798261765821",
+    "paused": false,
+    "readyState": 4,
+    "currentTime": 1.251135,
+    "duration": 8,
+    "width": 1080,
+    "height": 1920,
+    "error": null
+  },
+  "closed_video": {
+    "title": "示例 · 落日公路",
+    "src": null,
+    "paused": true,
+    "readyState": 0,
+    "currentTime": 0,
+    "duration": null,
+    "width": 0,
+    "height": 0,
+    "error": null
+  },
+  "closed_body_unlocked": true,
+  "thumbnail_open_title": "示例 · 城市夜行",
+  "thumbnail_open_matches_second_card": true,
+  "thumbnail_playback": {
+    "title": "示例 · 城市夜行",
+    "src": "/api/sources/src_7e87273159eb/video?t=1798261768174",
+    "paused": false,
+    "readyState": 4,
+    "currentTime": 0.252136,
+    "duration": 9,
+    "width": 1080,
+    "height": 1920,
+    "error": null
+  },
+  "escape_closed_video": {
+    "title": "示例 · 城市夜行",
+    "src": null,
+    "paused": true,
+    "readyState": 0,
+    "currentTime": 0,
+    "duration": null,
+    "width": 0,
+    "height": 0,
+    "error": null
+  },
+  "batch_mode_visible_play_buttons": 0,
+  "batch_mode_thumbnail_play_actions": 0,
+  "batch_mode_card_still_selects": true,
+  "play_buttons_restored_after_batch": 4,
+  "studio_play_buttons": 4,
+  "studio_playback": {
+    "title": "示例 · 落日公路",
+    "src": "/api/sources/src_9fa5cf6ab7cd/video?t=1798261769459",
+    "paused": false,
+    "readyState": 4,
+    "currentTime": 0.241756,
+    "duration": 8,
+    "width": 1080,
+    "height": 1920,
+    "error": null
+  },
+  "mobile_playback": {
+    "title": "示例 · 落日公路",
+    "src": "/api/sources/src_9fa5cf6ab7cd/video?t=1798261770377",
+    "paused": false,
+    "readyState": 4,
+    "currentTime": 0.252836,
+    "duration": 8,
+    "width": 1080,
+    "height": 1920,
+    "error": null
+  },
+  "mobile_overflow_with_dialog": -10,
+  "mobile_dialog_bounds": {
+    "left": 13,
+    "top": 18,
+    "right": 367,
+    "bottom": 826,
+    "width": 354,
+    "height": 808,
+    "viewportWidth": 390,
+    "viewportHeight": 844
+  },
+  "video_responses": [
+    {
+      "status": 206,
+      "url": "http://127.0.0.1:33831/api/sources/src_9fa5cf6ab7cd/video",
+      "content_type": "video/mp4",
+      "content_range": "bytes 0-926033/926034"
+    },
+    {
+      "status": 206,
+      "url": "http://127.0.0.1:33831/api/sources/src_7e87273159eb/video",
+      "content_type": "video/mp4",
+      "content_range": "bytes 0-1934648/1934649"
+    },
+    {
+      "status": 206,
+      "url": "http://127.0.0.1:33831/api/sources/src_9fa5cf6ab7cd/video",
+      "content_type": "video/mp4",
+      "content_range": "bytes 0-926033/926034"
+    },
+    {
+      "status": 206,
+      "url": "http://127.0.0.1:33831/api/sources/src_9fa5cf6ab7cd/video",
+      "content_type": "video/mp4",
+      "content_range": "bytes 0-926033/926034"
+    }
+  ],
+  "range_206_seen": true,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": []
+}

@@ -1,0 +1,73 @@
+{
+  "initial_card_count": 4,
+  "mode_button_initial": "批量选择",
+  "mode_button_active": "退出批量",
+  "checkbox_count": 4,
+  "apply_disabled_with_empty_selection": true,
+  "selected_after_card_clicks": 2,
+  "first_checkbox_checked": "true",
+  "second_checkbox_checked": "true",
+  "select_all_count": "4",
+  "select_all_label": "取消全选",
+  "apply_disabled_without_target": true,
+  "auto_target_after_create": "通勤单鞋",
+  "native_select_count": 0,
+  "apply_enabled_after_target": true,
+  "batch_requests": [
+    {
+      "source_ids": [
+        "src_70d013cee247",
+        "src_b85ad3c513c4"
+      ],
+      "category_id": "cat_f4e6c4f1e1d4"
+    },
+    {
+      "source_ids": [
+        "src_70d013cee247",
+        "src_b85ad3c513c4"
+      ],
+      "category_id": ""
+    }
+  ],
+  "category_chips_after_apply": [
+    "全部\n4",
+    "通勤单鞋\n2",
+    "未分类\n2"
+  ],
+  "selected_mode_exited": true,
+  "checkbox_count_after_apply": 0,
+  "toast_after_apply": "已将 2 条归入「通勤单鞋」。",
+  "db_categories_after_apply": [
+    {
+      "title": "示例 · 落日公路",
+      "category": "通勤单鞋"
+    },
+    {
+      "title": "示例 · 城市夜行",
+      "category": null
+    },
+    {
+      "title": "示例 · 咖啡时刻",
+      "category": null
+    },
+    {
+      "title": "示例 · 运动日常",
+      "category": "通勤单鞋"
+    }
+  ],
+  "empty_filter_after_uncategorize": "该分类暂无素材",
+  "batch_request_count": 2,
+  "second_batch_request": {
+    "source_ids": [
+      "src_70d013cee247",
+      "src_b85ad3c513c4"
+    ],
+    "category_id": ""
+  },
+  "selection_cleared_on_exit": true,
+  "mode_button_after_exit": "批量选择",
+  "mobile_overflow_library_batch": -10,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": []
+}

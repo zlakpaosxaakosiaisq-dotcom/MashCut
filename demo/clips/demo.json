@@ -1,0 +1,38 @@
+[
+  {
+    "key": "sunset-road",
+    "file": "demo_sunset_road.mp4",
+    "title": "示例 · 落日公路",
+    "subtitle": "ROAD TRIP · GOLDEN HOUR",
+    "duration": 8.0,
+    "synthetic": true,
+    "note": "工具生成的合成演示素材，不含任何第三方内容。"
+  },
+  {
+    "key": "city-night",
+    "file": "demo_city_night.mp4",
+    "title": "示例 · 城市夜行",
+    "subtitle": "CITY AFTER DARK · 08:42 PM",
+    "duration": 9.0,
+    "synthetic": true,
+    "note": "工具生成的合成演示素材，不含任何第三方内容。"
+  },
+  {
+    "key": "coffee-morning",
+    "file": "demo_coffee_morning.mp4",
+    "title": "示例 · 咖啡时刻",
+    "subtitle": "SLOW MORNING · 09:15 AM",
+    "duration": 7.0,
+    "synthetic": true,
+    "note": "工具生成的合成演示素材，不含任何第三方内容。"
+  },
+  {
+    "key": "move-daily",
+    "file": "demo_move_daily.mp4",
+    "title": "示例 · 运动日常",
+    "subtitle": "MOVE DAILY · KEEP GOING",
+    "duration": 8.0,
+    "synthetic": true,
+    "note": "工具生成的合成演示素材，不含任何第三方内容。"
+  }
+]

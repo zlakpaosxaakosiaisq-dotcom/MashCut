@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="mc-token" content="__MC_TOKEN__">
+  <meta name="theme-color" content="#0b0f0c">
+  <title>MashCut · 原创混剪</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-nav="studio" aria-label="回到工作台">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <defs>
+              <linearGradient id="mc-brand-bg" x1="10" y1="5" x2="56" y2="61" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#deff7d"/>
+                <stop offset=".5" stop-color="#c8ff4d"/>
+                <stop offset="1" stop-color="#a8e42e"/>
+              </linearGradient>
+              <clipPath id="mc-brand-top"><path d="M0 0H64V38.05L0 25.05Z"/></clipPath>
+              <clipPath id="mc-brand-bottom"><path d="M0 29.95L64 40.05V64H0Z"/></clipPath>
+              <path id="mc-brand-m" d="M13.5 48L16 17H25L32 29L39 17H48L50.5 48H42L40.7 30.5L34.7 40.5H29.3L23.3 30.5L22 48Z"/>
+            </defs>
+            <path d="M18 4H44L60 20V46C60 53.73 53.73 60 46 60H18C10.27 60 4 53.73 4 46V18C4 10.27 10.27 4 18 4Z" fill="url(#mc-brand-bg)"/>
+            <path d="M18 4.75H43.65L59.25 20.35" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>
+            <g transform="translate(32 32) scale(1.12) translate(-32 -32)">
+              <path class="mc-mark-splice" d="M28 30.8L38.8 33L38.5 36.3L27.7 34.1Z" fill="#ff7d5c"/>
+              <g class="mc-cut-top" clip-path="url(#mc-brand-top)"><use href="#mc-brand-m" fill="#0c1309"/></g>
+              <g class="mc-cut-bottom" clip-path="url(#mc-brand-bottom)"><use href="#mc-brand-m" fill="#0c1309"/></g>
+            </g>
+            <g transform="translate(53.2 11.1)">
+              <g class="mc-mark-spark"><path d="M0-3.5L1.05-1.05L3.5 0L1.05 1.05L0 3.5L-1.05 1.05L-3.5 0L-1.05-1.05Z" fill="#ff8564"/></g>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">MashCut</span>
+          <span class="brand-sub">原创混剪</span>
+        </span>
+      </button>
+
+      <nav class="side-nav" aria-label="主导航">
+        <button class="nav-item active" data-nav="studio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+          <span>工作台</span>
+        </button>
+        <button class="nav-item" data-nav="library">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5zM8 9h8M8 12h8M8 15h5"/></svg>
+          <span>素材</span>
+          <span class="nav-count" id="navSourceCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="outputs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.5h6A2.5 2.5 0 0 1 20.5 10v6.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M10 11.2l4.2 2.4-4.2 2.4z"/></svg>
+          <span>成片</span>
+          <span class="nav-count" id="navOutputCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+          <span>音源</span>
+          <span class="nav-count" id="navAudioCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.6c0 4.2-2.8 7.4-7 8.9-4.2-1.5-7-4.7-7-8.9V6z"/><path d="m8.8 12 2.1 2.1 4.4-4.4"/></svg>
+          <span>合规</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="account-dock">
+          <button class="account-btn" id="accountBtn" type="button" aria-haspopup="menu" aria-controls="accountSwitcher" aria-expanded="false">
+            <span class="avatar">@</span><span id="accountText">绑定原账号</span>
+            <svg class="account-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="env-banner" id="envBanner" hidden></div>
+
+      <!-- ============ 工作台 ============ -->
+      <section class="view" id="view-studio">
+        <section class="hero">
+          <div class="hero-copy">
+            <h1>原片，<br><span>一键混剪。</span></h1>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" id="heroAddBtn" type="button">＋ 添加素材</button>
+              <button class="btn btn-ghost btn-lg" id="heroDemoBtn" type="button">看示例</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="phone phone-side">
+              <div class="phone-screen screen-coral">
+                <div class="screen-bars"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="phone phone-back">
+              <div class="phone-screen screen-teal">
+                <div class="screen-bars"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="phone phone-front">
+              <div class="phone-screen screen-lime">
+                <div class="fake-progress"><i></i></div>
+                <div class="screen-bars"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="work-card" id="sourceSection">
+          <div class="card-head">
+            <div class="step-title">
+              <span class="step-num">01</span>
+              <div>
+                <h2 class="card-title">导入素材</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="bind-banner" id="bindBanner" hidden>
+            <div class="bind-copy">
+              <h3>先添加原账号</h3>
+              <p>各账号数据独立，可随时切换。</p>
+            </div>
+            <form class="bind-form" id="bindForm" autocomplete="off">
+              <label class="handle-field"><span>@</span><input id="bindHandle" type="text" maxlength="30" placeholder="账号名" spellcheck="false" aria-label="TikTok 原账号名"></label>
+              <button class="btn btn-primary" type="submit">添加账号</button>
+            </form>
+          </div>
+
+          <div class="import-box" id="importBox">
+            <div class="import-top">
+              <span class="import-label">URL / ID</span>
+              <span class="import-tip">最多 50 条</span>
+              <span class="import-account" id="importAccountTag" hidden>
+                <strong id="importAccountHandle">—</strong>
+                <button type="button" data-action="toggle-account-switcher" aria-haspopup="menu" aria-controls="accountSwitcher">切换</button>
+              </span>
+            </div>
+            <textarea id="urlInput" rows="3" spellcheck="false" placeholder="https://www.tiktok.com/@你的账号&#10;或每行一条链接 / ID" aria-label="TikTok 账号主页、视频链接或视频 ID"></textarea>
+            <div class="import-actions">
+              <label class="check-label">
+                <input type="checkbox" id="rightsCheck">
+                <span class="check-box" aria-hidden="true"></span>
+                <span>素材为本人所有或已授权</span>
+              </label>
+              <div class="import-buttons">
+                <button class="btn btn-primary" id="urlSubmitBtn" type="button">读取视频</button>
+                <button class="btn btn-ghost" id="localImportBtn" type="button">导入本地</button>
+                <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/*" multiple hidden>
+              </div>
+            </div>
+            <div class="drop-hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M5 16.5v1.2A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2.3-2.3v-1.2"/></svg>
+              可拖入原片。
+            </div>
+          </div>
+
+          <section class="discovery-panel" id="discoveryPanel" hidden aria-label="读取到的视频"></section>
+
+          <div class="source-fold-head" id="studioSourceFoldHead" hidden>
+            <span class="source-fold-summary">已导入 <b id="studioSourceFoldCount">0</b> 条</span>
+            <button class="source-fold-btn" id="studioSourceFoldBtn" type="button" data-action="toggle-studio-sources" aria-expanded="false" aria-controls="studioSourceList">
+              <span id="studioSourceFoldLabel">展开</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="source-fold-body" id="studioSourceList">
+            <div id="sourceEmptyStudio"></div>
+            <div class="source-grid" id="sourceGridStudio"></div>
+          </div>
+        </section>
+
+        <section class="work-card" id="styleSection">
+          <div class="card-head">
+            <div class="step-title">
+              <span class="step-num">02</span>
+              <div>
+                <h2 class="card-title">混剪方案</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="category-picker-row">
+            <div class="control-group category-picker-main">
+              <label class="control-label">款式 <span>筛选</span></label>
+              <div class="chips category-chips" id="materialCategoryChips" role="radiogroup" aria-label="款式筛选"></div>
+            </div>
+            <button class="btn btn-ghost btn-sm category-manage-btn" type="button" data-action="open-category-dialog">管理分类</button>
+          </div>
+
+          <div class="preset-grid" id="presetGrid" role="radiogroup" aria-label="混剪风格"></div>
+          <p class="form-help" id="bandHint">同段取片：一条成片的所有镜头都取自各原片的同一时段，并尽量避开原片开头起手段，避免多条原片的开头拼成一条成片。</p>
+
+          <div class="style-footer">
+            <div class="control-group style-duration">
+              <label class="control-label">时长</label>
+              <div class="chips" id="targetChips" role="radiogroup" aria-label="成片时长"></div>
+            </div>
+            <div class="control-group style-count">
+              <label class="control-label">数量</label>
+              <div class="stepper" aria-label="生成数量">
+                <button type="button" id="countMinus" aria-label="减少生成数量">−</button>
+                <strong id="countValue">2</strong>
+                <button type="button" id="countPlus" aria-label="增加生成数量">＋</button>
+              </div>
+            </div>
+            <div class="audio-picker">
+              <button class="audio-select audio-select-trigger" id="audioModeBtn" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="audioModeMenu" aria-label="成片音源：随机替换原声">
+                <span id="audioModeLabel">随机替换原声</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </button>
+              <div class="audio-select-menu" id="audioModeMenu" role="listbox" aria-label="成片音源选项" hidden>
+                <button class="audio-select-option" type="button" role="option" data-value="library" aria-selected="true">随机替换原声</button>
+                <button class="audio-select-option" type="button" role="option" data-value="mix" aria-selected="false">随机混合原声</button>
+                <button class="audio-select-option" type="button" role="option" data-value="original" aria-selected="false">仅原声</button>
+                <button class="audio-select-option" type="button" role="option" data-value="mute" aria-selected="false">静音</button>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-render" id="renderBtn" type="button">
+              <span id="renderBtnLabel">生成</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="work-card" id="outputsSection">
+          <div class="card-head">
+            <div class="step-title">
+              <span class="step-num">03</span>
+              <div>
+                <h2 class="card-title">成片</h2>
+              </div>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-soft btn-sm icon-only" id="openOutputBtn" type="button" title="打开文件夹" aria-label="打开文件夹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.5h6A2.5 2.5 0 0 1 20.5 10v6.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5z"/></svg></button>
+              <button class="btn btn-ghost btn-sm" data-nav="outputs" type="button">全部成片</button>
+            </div>
+          </div>
+          <div id="studioOutputsEmpty"></div>
+          <div id="studioOutputs"></div>
+        </section>
+      </section>
+
+      <!-- ============ 素材库 ============ -->
+      <section class="view" id="view-library" hidden>
+        <div class="page-head">
+          <div>
+            <h1>素材</h1>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" id="librarySelectModeBtn" type="button" data-action="toggle-library-select-mode" aria-pressed="false">批量选择</button>
+            <button class="btn btn-ghost" type="button" data-action="open-category-dialog">新建分类</button>
+            <button class="btn btn-primary" data-nav="studio" type="button">导入素材</button>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="library-batch-bar" id="libraryBatchBar" hidden aria-label="批量修改分类"></div>
+          <div class="library-category-bar" id="libraryCategoryBar"></div>
+          <div id="sourceEmptyLibrary"></div>
+          <div class="source-grid source-grid-large" id="sourceGridLibrary"></div>
+        </div>
+      </section>
+
+      <!-- ============ 成片库 ============ -->
+      <section class="view" id="view-outputs" hidden>
+        <div class="page-head">
+          <div>
+            <h1>成片</h1>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" id="openOutputBtn2" type="button">打开文件夹</button>
+          </div>
+        </div>
+        <div id="allBatches"></div>
+        <div id="outputsEmptyLibrary"></div>
+      </section>
+
+      <!-- ============ 音源库 ============ -->
+      <section class="view" id="view-audio" hidden>
+        <div class="page-head">
+          <div>
+            <h1>音源</h1>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" id="audioScanBtn" type="button">扫描</button>
+            <input type="file" id="audioFileInput" accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska" multiple hidden>
+          </div>
+        </div>
+
+        <div class="work-card audio-import-card">
+          <div class="import-box audio-import-box" id="audioImportBox">
+            <form class="audio-url-form" id="audioUrlForm" novalidate>
+              <label class="audio-url-label" for="audioUrlInput">链接</label>
+              <div class="audio-url-row">
+                <input class="audio-url-input" type="text" id="audioUrlInput" name="url" placeholder="粘贴视频链接或分享文案" autocomplete="off" spellcheck="false" maxlength="4096" aria-describedby="audioUrlHelp audioUrlStatus">
+                <button class="btn btn-primary" id="audioUrlImportBtn" type="submit">导入</button>
+              </div>
+              <div class="audio-url-help" id="audioUrlHelp">
+                <span>支持短链 / 分享文案；跨账号共享。</span>
+                <span class="audio-url-limit">M4A ≤ 512 MB</span>
+              </div>
+              <div class="audio-url-status" id="audioUrlStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+            <div class="audio-import-divider"><span>或上传</span></div>
+            <div class="audio-import-row">
+              <label class="check-label" id="audioRightsLabel">
+                <input type="checkbox" id="audioRightsCheck">
+                <span class="check-box" aria-hidden="true"></span>
+                <span>我确认音源有权用于混剪</span>
+              </label>
+              <button class="btn btn-primary btn-sm" id="audioPickBtn" type="button">选择</button>
+            </div>
+          </div>
+
+          <audio id="audioPreview" preload="metadata" hidden></audio>
+
+          <div class="audio-library-bar">
+            <span id="audioLibraryStats">0 首</span>
+          </div>
+          <div id="audioEmpty"></div>
+          <div class="audio-grid" id="audioGrid"></div>
+        </div>
+
+        <p class="audio-info-note">随机匹配需试听；来源与署名见 <code>ATTRIBUTION.md</code>。</p>
+      </section>
+
+      <!-- ============ 使用与合规 ============ -->
+      <section class="view" id="view-guide" hidden>
+        <div class="page-head">
+          <div>
+            <h1>先授权，再创作。</h1>
+          </div>
+        </div>
+        <div class="guide-layout">
+          <div class="guide-main">
+            <div class="work-card guide-card">
+              <div class="guide-steps">
+                <div class="guide-step"><span class="step-num">01</span><div><h3>添加原账号</h3><p>账号独立，右上角切换；链接按当前账号校验。</p></div></div>
+                <div class="guide-step"><span class="step-num">02</span><div><h3>导入原片</h3><p>公开视频贴链接；受限视频从 TikTok Studio 导出后导入。</p></div></div>
+                <div class="guide-step"><span class="step-num">03</span><div><h3>选节奏与音源</h3><p>三种风格控制镜头与转场；镜头从各原片的同一时段取片并避开开头；音源可选配乐、原声、混合或静音。</p></div></div>
+                <div class="guide-step"><span class="step-num">04</span><div><h3>预览与导出</h3><p>确认后点批次「导出」按款号/账户_时间戳存到磁盘；悬停卡片可下载 MP4 与剪辑报告。</p></div></div>
+              </div>
+            </div>
+          </div>
+          <aside class="guide-side">
+            <div class="work-card compliance-card">
+              <span class="side-kicker">可以</span>
+              <ul class="rule-list do-list">
+                <li>仅用本人或已授权素材。</li>
+                <li>留存授权记录与原文件。</li>
+                <li>仅用已授权或公版 / CC0 音源。</li>
+                <li>发布前核对字幕、价格与功效。</li>
+              </ul>
+            </div>
+            <div class="work-card compliance-card danger-card">
+              <span class="side-kicker">不要</span>
+              <ul class="rule-list dont-list">
+                <li>勿把他人作品绑定为自有账号。</li>
+                <li>勿搬运他人视频、音乐或配音。</li>
+                <li>不去水印、不破解 DRM、不绕过限制。</li>
+                <li>勿用剪辑制造误导或虚假宣传。</li>
+              </ul>
+            </div>
+            <div class="work-card note-card">
+              <strong>说明</strong>
+              <p>下载依赖 yt-dlp 与 TikTok 公开页面，可能失效且非官方；配乐请试听。合规由使用者负责，不构成法律意见。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="account-switcher" id="accountSwitcher" hidden role="menu" aria-label="切换创作账号">
+    <div class="switcher-head">
+      <div>
+        <strong>切换账号</strong>
+      </div>
+      <span class="switcher-count" id="switcherAccountCount">0 个账号</span>
+    </div>
+    <p class="switcher-tip">各账号数据独立。</p>
+    <div class="switcher-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+      <input id="switcherSearchInput" type="search" placeholder="搜索账号、备注或分组" aria-label="搜索账号" autocomplete="off" spellcheck="false">
+      <button class="switcher-search-clear" id="switcherSearchClear" type="button" data-action="clear-switcher-search" aria-label="清空搜索" hidden>×</button>
+    </div>
+    <div class="switcher-controls">
+      <div class="switcher-control">
+        <span>分组</span>
+        <span class="switcher-select">
+          <button class="mc-select-trigger switcher-select-trigger" id="switcherGroupMode" type="button" role="combobox"
+            aria-haspopup="listbox" aria-expanded="false" aria-controls="categorySelectMenu" aria-label="账号分组方式"
+            data-category-select="account-group" data-value="grouped">
+            <span class="mc-select-text">按分组</span>
+            <svg class="mc-select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </span>
+      </div>
+    </div>
+    <div class="switcher-list" id="accountSwitcherList"></div>
+    <div class="switcher-foot">
+      <button class="switcher-manage" type="button" data-action="open-accounts">
+        <span>管理账号</span><span aria-hidden="true">→</span>
+      </button>
+      <button class="switcher-settings" id="switcherSettingsBtn" type="button" data-action="open-settings" title="打开设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path transform="translate(-1 .6)" d="M19.3 13.2c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l1.8-1.4-1.8-3.1-2.1.8c-.6-.5-1.3-.9-2-1.2L14.8 3h-3.6l-.4 2.3c-.7.3-1.4.7-2 1.2l-2.1-.8-1.8 3.1 1.8 1.4c-.1.4-.2.8-.2 1.2s.1.8.2 1.2l-1.8 1.4 1.8 3.1 2.1-.8c.6.5 1.3.9 2 1.2l.4 2.3h3.6l.4-2.3c.7-.3 1.4-.7 2-1.2l2.1.8 1.8-3.1z"/></svg>
+        <span>设置</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="dialog dialog-preview" id="previewDialog" aria-labelledby="previewTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="previewTitle">成片预览</h2>
+      </div>
+      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="关闭预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="preview-layout">
+      <div class="preview-stage">
+        <div class="preview-video-wrap">
+          <video id="previewVideo" controls playsinline preload="metadata"></video>
+        </div>
+        <p class="preview-tip">建议全屏查看；仅在本机播放。</p>
+      </div>
+      <div class="preview-side" id="previewDetails"></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog-preview" id="sourcePreviewDialog" aria-labelledby="sourcePreviewTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="sourcePreviewTitle">素材预览</h2>
+      </div>
+      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="关闭素材预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="preview-layout">
+      <div class="preview-stage">
+        <div class="preview-video-wrap source-preview-video-wrap">
+          <video id="sourcePreviewVideo" controls playsinline preload="metadata"></video>
+        </div>
+        <p class="preview-error" id="sourcePreviewError" role="alert" hidden></p>
+        <p class="preview-tip">原片仅在本机播放，不修改原文件。</p>
+      </div>
+      <div class="preview-side" id="sourcePreviewDetails"></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog-settings" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="settings-title-line">
+          <h2 id="settingsTitle">设置</h2>
+          <span class="settings-version" id="settingsVersion" hidden></span>
+        </div>
+      </div>
+      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="关闭设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="accounts-panel">
+      <div class="accounts-title-row">
+        <div>
+          <span class="control-label">TikTok 账号</span>
+          <p class="form-help">各账号数据独立；可设置备注与分组，移除后内容保留，重加可恢复。</p>
+        </div>
+        <span class="account-count" id="accountCount">0 / 20</span>
+      </div>
+      <div class="account-list" id="accountList"></div>
+      <form class="account-add-form" id="accountAddForm" autocomplete="off">
+        <div class="account-add-title">
+          <strong>添加账号</strong>
+          <span>填写 @ 后的账号名</span>
+        </div>
+        <div class="account-add-row">
+          <label class="handle-field"><span>@</span><input id="accountHandleInput" type="text" maxlength="30" placeholder="账号名" spellcheck="false" aria-label="TikTok 账号名"></label>
+          <input id="accountNameInput" class="account-remark-input" type="text" maxlength="24" placeholder="备注（可选）" autocomplete="off" aria-label="账号备注">
+          <input id="accountGroupInput" class="account-group-input" type="text" maxlength="20" placeholder="分组（可选）" autocomplete="off" aria-label="账号分组">
+          <button class="btn btn-primary" id="accountAddBtn" type="submit">＋ 添加</button>
+        </div>
+      </form>
+    </div>
+    <div class="settings-divider"></div>
+    <div class="env-panel">
+      <div class="env-panel-head">
+        <h3>环境</h3>
+        <span class="settings-env-status" id="settingsEnvStatus"><i aria-hidden="true"></i><span id="settingsEnvStatusText">检测中…</span></span>
+      </div>
+      <div id="settingsEnv"></div>
+    </div>
+    <div class="settings-divider"></div>
+    <div class="path-panel">
+      <h3>目录</h3>
+      <div class="path-row"><span>数据</span><code id="settingsDataDir">—</code></div>
+      <div class="path-row"><span>成片</span><code id="settingsOutputsDir">—</code></div>
+      <div class="path-row"><span>导出</span><code id="settingsExportDir">—</code></div>
+      <div class="path-row"><span>音源</span><code id="settingsAudioDir">—</code></div>
+      <div class="path-actions">
+        <button class="btn btn-primary btn-sm" id="settingsChangeExport" type="button">设置导出目录</button>
+        <button class="btn btn-soft btn-sm" id="settingsOpenExport" type="button">打开导出文件夹</button>
+        <button class="btn btn-soft btn-sm" id="settingsOpenOutput" type="button">打开成片文件夹</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog-export" id="exportDialog" aria-labelledby="exportDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="dialog-kicker">导出到磁盘</span>
+        <h2 id="exportDialogTitle">设置导出目录</h2>
+      </div>
+      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="关闭导出设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="export-form" id="exportForm" autocomplete="off" novalidate>
+      <div class="export-rule" aria-label="文件命名规则">
+        <span class="export-rule-label">命名规则</span>
+        <code><b>款号文件夹</b><i>/</i><b>tiktok账户_时间戳</b>.mp4</code>
+      </div>
+      <div class="export-batch" id="exportBatchInfo"></div>
+      <label class="export-field" for="exportDirInput">
+        <span>导出目录</span>
+        <div class="export-path-row">
+          <input id="exportDirInput" type="text" placeholder="例如 D:\MashCut导出" spellcheck="false" autocomplete="off">
+          <button class="btn btn-soft" id="exportBrowseBtn" type="button">浏览…</button>
+        </div>
+      </label>
+      <p class="form-help" id="exportDirHelp">填写完整的磁盘路径（如 D:\MashCut导出）。目录不存在会自动创建；导出文件与卡片下载的 MP4 完全一致。</p>
+      <div class="export-preview" id="exportPreview"></div>
+      <div class="export-dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close-dialog>取消</button>
+        <button class="btn btn-primary" id="exportSubmitBtn" type="submit">保存并导出</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog-categories" id="categoryDialog" aria-labelledby="categoryDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <h2 id="categoryDialogTitle">款式分类</h2>
+      </div>
+      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="关闭款式分类">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <form class="category-form" id="categoryForm" autocomplete="off">
+      <label class="category-name-field">
+        <span>名称</span>
+        <input id="categoryNameInput" type="text" maxlength="20" placeholder="如：通勤单鞋" spellcheck="false">
+      </label>
+      <div class="category-color-field">
+        <span>颜色</span>
+        <div class="category-color-picker" id="categoryColorPicker" role="radiogroup" aria-label="分类标识颜色"></div>
+      </div>
+      <button class="btn btn-primary" id="categorySubmitBtn" type="submit">＋ 新建</button>
+      <button class="btn btn-ghost" id="categoryCancelEditBtn" type="button" hidden>取消</button>
+    </form>
+    <div class="category-manage-head">
+      <strong>已有</strong>
+      <span id="categoryManageCount">0 个</span>
+    </div>
+    <div class="category-manage-list" id="categoryManageList"></div>
+    <p class="category-dialog-note">删除分类仅移回未分类，不删素材与成片。</p>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <div class="mc-select-menu" id="categorySelectMenu" role="listbox" aria-label="款式分类选项" hidden></div>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" focusable="false">
+        <defs>
+          <linearGradient id="mc-load-bg" x1="10" y1="5" x2="56" y2="61" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#deff7d"/>
+            <stop offset=".5" stop-color="#c8ff4d"/>
+            <stop offset="1" stop-color="#a8e42e"/>
+          </linearGradient>
+          <clipPath id="mc-load-top"><path d="M0 0H64V38.05L0 25.05Z"/></clipPath>
+          <clipPath id="mc-load-bottom"><path d="M0 29.95L64 40.05V64H0Z"/></clipPath>
+          <path id="mc-load-m" d="M13.5 48L16 17H25L32 29L39 17H48L50.5 48H42L40.7 30.5L34.7 40.5H29.3L23.3 30.5L22 48Z"/>
+        </defs>
+        <path d="M18 4H44L60 20V46C60 53.73 53.73 60 46 60H18C10.27 60 4 53.73 4 46V18C4 10.27 10.27 4 18 4Z" fill="url(#mc-load-bg)"/>
+        <path d="M18 4.75H43.65L59.25 20.35" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.3" stroke-linecap="round"/>
+        <g transform="translate(32 32) scale(1.12) translate(-32 -32)">
+          <path class="mc-mark-splice" d="M28 30.8L38.8 33L38.5 36.3L27.7 34.1Z" fill="#ff7d5c"/>
+          <g class="mc-cut-top" clip-path="url(#mc-load-top)"><use href="#mc-load-m" fill="#0c1309"/></g>
+          <g class="mc-cut-bottom" clip-path="url(#mc-load-bottom)"><use href="#mc-load-m" fill="#0c1309"/></g>
+        </g>
+        <g transform="translate(53.2 11.1)">
+          <g class="mc-mark-spark"><path d="M0-3.5L1.05-1.05L3.5 0L1.05 1.05L0 3.5L-1.05 1.05L-3.5 0L-1.05-1.05Z" fill="#ff8564"/></g>
+        </g>
+      </svg>
+    </div>
+    <p>正在加载…</p>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

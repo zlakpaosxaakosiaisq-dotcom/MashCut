@@ -1,0 +1,345 @@
+{
+  "tool": "MashCut",
+  "version": "1.0.0",
+  "generated_at": "2026-12-25T06:33:51+00:00",
+  "variant": {
+    "id": "var_969bddd4029a",
+    "title": "周末出逃 · 01",
+    "batch_id": "batch_b61d3e754b46",
+    "duration": 10.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "filesize": 6764503,
+    "encoder": "libx264",
+    "render_seconds": 12.32,
+    "output_file": "demo/samples/weekend-escape-demo.mp4"
+  },
+  "edit_plan": {
+    "preset": "fast",
+    "preset_name": "快节奏卡点",
+    "target_duration": 10.0,
+    "planned_duration": 10.0,
+    "transition": 0.18,
+    "keep_audio": false,
+    "audio_mode": "library",
+    "audio_source": {
+      "id": "aud_c0cffcb5f425",
+      "title": "Nocturne Op.9 No.1",
+      "file": "Nocturne Op.9 No.1.m4a",
+      "duration": 337.051,
+      "sha1": "",
+      "source": "seed",
+      "license": "CC0",
+      "author": "Frédéric Chopin"
+    },
+    "title_overlay": "周末出逃",
+    "seed": 1411389350,
+    "shot_count": 7,
+    "shots": [
+      {
+        "index": 0,
+        "source_id": "src_678efadb510d",
+        "source_title": "示例 · 城市夜行",
+        "start": 5.922,
+        "src_len": 1.6461,
+        "out_len": 1.6372,
+        "speed": 1.0054,
+        "zoom": 1.0726,
+        "phase": 1.595,
+        "transition": "fade",
+        "has_audio": true,
+        "timeline_start": 0.0
+      },
+      {
+        "index": 1,
+        "source_id": "src_2d26fda6ce5f",
+        "source_title": "示例 · 咖啡时刻",
+        "start": 0.454,
+        "src_len": 1.8189,
+        "out_len": 1.6231,
+        "speed": 1.1206,
+        "zoom": 1.0708,
+        "phase": 3.063,
+        "transition": "dissolve",
+        "has_audio": true,
+        "timeline_start": 1.457
+      },
+      {
+        "index": 2,
+        "source_id": "src_cc5a65318044",
+        "source_title": "示例 · 运动日常",
+        "start": 5.247,
+        "src_len": 1.7471,
+        "out_len": 1.7313,
+        "speed": 1.0091,
+        "zoom": 1.0981,
+        "phase": 0.049,
+        "transition": "fade",
+        "has_audio": true,
+        "timeline_start": 2.9
+      },
+      {
+        "index": 3,
+        "source_id": "src_9d0269276115",
+        "source_title": "示例 · 落日公路",
+        "start": 2.028,
+        "src_len": 1.5041,
+        "out_len": 1.495,
+        "speed": 1.0061,
+        "zoom": 1.0934,
+        "phase": 5.001,
+        "transition": "wipeleft",
+        "has_audio": true,
+        "timeline_start": 4.452
+      },
+      {
+        "index": 4,
+        "source_id": "src_fbdd00052386",
+        "source_title": "我的咖啡原片",
+        "start": 1.223,
+        "src_len": 1.6432,
+        "out_len": 1.625,
+        "speed": 1.0112,
+        "zoom": 1.0775,
+        "phase": 5.135,
+        "transition": "dissolve",
+        "has_audio": true,
+        "timeline_start": 5.767
+      },
+      {
+        "index": 5,
+        "source_id": "src_9d0269276115",
+        "source_title": "示例 · 落日公路",
+        "start": 3.779,
+        "src_len": 1.5368,
+        "out_len": 1.4104,
+        "speed": 1.0896,
+        "zoom": 1.1177,
+        "phase": 4.155,
+        "transition": "smoothleft",
+        "has_audio": true,
+        "timeline_start": 7.212
+      },
+      {
+        "index": 6,
+        "source_id": "src_cc5a65318044",
+        "source_title": "示例 · 运动日常",
+        "start": 1.339,
+        "src_len": 1.6838,
+        "out_len": 1.5578,
+        "speed": 1.0809,
+        "zoom": 1.1374,
+        "phase": 1.831,
+        "transition": "",
+        "has_audio": true,
+        "timeline_start": 8.442
+      }
+    ]
+  },
+  "metrics": {
+    "shot_count": 7,
+    "source_count": 5,
+    "average_shot_seconds": 1.58,
+    "cut_count": 6,
+    "transition_count": 6,
+    "speed_min": 1.0054,
+    "speed_max": 1.1206,
+    "transitions_used": [
+      "dissolve",
+      "fade",
+      "smoothleft",
+      "wipeleft"
+    ],
+    "title_overlay": true,
+    "keep_audio": false,
+    "audio_mode": "library",
+    "audio_source_id": "aud_c0cffcb5f425",
+    "audio_source_title": "Nocturne Op.9 No.1",
+    "encoder": "libx264",
+    "render_seconds": 12.32,
+    "render_speed": 0.81,
+    "edit_signature": "d40531815179dfbd",
+    "shot_sources": [
+      {
+        "index": 0,
+        "source_id": "src_678efadb510d",
+        "source_title": "示例 · 城市夜行",
+        "start": 5.922,
+        "src_len": 1.6461,
+        "out_len": 1.6372,
+        "speed": 1.0054,
+        "transition": "fade"
+      },
+      {
+        "index": 1,
+        "source_id": "src_2d26fda6ce5f",
+        "source_title": "示例 · 咖啡时刻",
+        "start": 0.454,
+        "src_len": 1.8189,
+        "out_len": 1.6231,
+        "speed": 1.1206,
+        "transition": "dissolve"
+      },
+      {
+        "index": 2,
+        "source_id": "src_cc5a65318044",
+        "source_title": "示例 · 运动日常",
+        "start": 5.247,
+        "src_len": 1.7471,
+        "out_len": 1.7313,
+        "speed": 1.0091,
+        "transition": "fade"
+      },
+      {
+        "index": 3,
+        "source_id": "src_9d0269276115",
+        "source_title": "示例 · 落日公路",
+        "start": 2.028,
+        "src_len": 1.5041,
+        "out_len": 1.495,
+        "speed": 1.0061,
+        "transition": "wipeleft"
+      },
+      {
+        "index": 4,
+        "source_id": "src_fbdd00052386",
+        "source_title": "我的咖啡原片",
+        "start": 1.223,
+        "src_len": 1.6432,
+        "out_len": 1.625,
+        "speed": 1.0112,
+        "transition": "dissolve"
+      },
+      {
+        "index": 5,
+        "source_id": "src_9d0269276115",
+        "source_title": "示例 · 落日公路",
+        "start": 3.779,
+        "src_len": 1.5368,
+        "out_len": 1.4104,
+        "speed": 1.0896,
+        "transition": "smoothleft"
+      },
+      {
+        "index": 6,
+        "source_id": "src_cc5a65318044",
+        "source_title": "示例 · 运动日常",
+        "start": 1.339,
+        "src_len": 1.6838,
+        "out_len": 1.5578,
+        "speed": 1.0809,
+        "transition": ""
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src_2d26fda6ce5f",
+      "title": "示例 · 咖啡时刻",
+      "kind": "demo",
+      "origin_url": null,
+      "uploader": null,
+      "sha256": "30e698affa4bfbd4304bbe67f9c3a1296d4e2e253dd8dd4de6ce99708e40bf6a",
+      "rights_confirmed_at": "2026-12-25T06:33:22+00:00",
+      "segments": [
+        {
+          "start": 0.454,
+          "end": 2.273,
+          "speed": 1.1206,
+          "timeline_start": 1.457
+        }
+      ]
+    },
+    {
+      "id": "src_678efadb510d",
+      "title": "示例 · 城市夜行",
+      "kind": "demo",
+      "origin_url": null,
+      "uploader": null,
+      "sha256": "902cdd2c3609e559c6724da3ab3472d25004c6df44e57dbf500a5af857c14fd9",
+      "rights_confirmed_at": "2026-12-25T06:33:22+00:00",
+      "segments": [
+        {
+          "start": 5.922,
+          "end": 7.568,
+          "speed": 1.0054,
+          "timeline_start": 0.0
+        }
+      ]
+    },
+    {
+      "id": "src_9d0269276115",
+      "title": "示例 · 落日公路",
+      "kind": "demo",
+      "origin_url": null,
+      "uploader": null,
+      "sha256": "f0bcf9ce35efb621484ef829af6447898f8d128f6aad5f05a46b1be1ffc037f5",
+      "rights_confirmed_at": "2026-12-25T06:33:22+00:00",
+      "segments": [
+        {
+          "start": 2.028,
+          "end": 3.532,
+          "speed": 1.0061,
+          "timeline_start": 4.452
+        },
+        {
+          "start": 3.779,
+          "end": 5.316,
+          "speed": 1.0896,
+          "timeline_start": 7.212
+        }
+      ]
+    },
+    {
+      "id": "src_cc5a65318044",
+      "title": "示例 · 运动日常",
+      "kind": "demo",
+      "origin_url": null,
+      "uploader": null,
+      "sha256": "0f52fc8bcc314ff0a1479b3e81a43df7d8b1cdfee6dd9f7ded0eae7de273be9c",
+      "rights_confirmed_at": "2026-12-25T06:33:23+00:00",
+      "segments": [
+        {
+          "start": 5.247,
+          "end": 6.994,
+          "speed": 1.0091,
+          "timeline_start": 2.9
+        },
+        {
+          "start": 1.339,
+          "end": 3.023,
+          "speed": 1.0809,
+          "timeline_start": 8.442
+        }
+      ]
+    },
+    {
+      "id": "src_fbdd00052386",
+      "title": "我的咖啡原片",
+      "kind": "local",
+      "origin_url": null,
+      "uploader": null,
+      "sha256": "30e698affa4bfbd4304bbe67f9c3a1296d4e2e253dd8dd4de6ce99708e40bf6a",
+      "rights_confirmed_at": "2026-12-25T06:33:23+00:00",
+      "segments": [
+        {
+          "start": 1.223,
+          "end": 2.866,
+          "speed": 1.0112,
+          "timeline_start": 5.767
+        }
+      ]
+    }
+  ],
+  "rights_attestation": "用户已确认：以上素材来自本人运营的 TikTok 原账号，或已取得权利人的明确授权；工具仅在本地处理用户导入的文件。",
+  "compliance_notes": [
+    "仅导入本人原账号发布的内容或已获授权的原片，不下载、不搬运他人作品。",
+    "仅使用平台返回的无水印版本；不执行任何去水印、去 DRM 或绕过访问控制的操作。",
+    "音源仅来自内置 Public domain / CC0 曲目，或用户确认拥有使用权的本地音源；不抓取第三方链接音频。",
+    "保留原声或使用用户上传音源前，请确认音乐、声音与配音的使用权；必要时关闭原声或更换为已授权音源。",
+    "成片差异来自镜头选择、顺序、时长、速度、裁剪与转场，不承诺平台流量或“过原创”检测结果。",
+    "发布前请人工复核内容、字幕、商品宣称与最新平台规则。"
+  ],
+  "demo_note": "合成演示素材输出；由 MashCut 使用 demo/clips 中的原创合成素材与内置 Public domain / CC0 音源随机匹配生成，已重命名并复制到 demo/samples。"
+}

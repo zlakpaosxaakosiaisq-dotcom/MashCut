@@ -1,0 +1,135 @@
+{
+  "url": "http://127.0.0.1:33626",
+  "batch_id": "batch_3f49d305d829",
+  "export_root": "C:\\MashCutPublic\\_scratch\\ui_export_out",
+  "export_buttons": 1,
+  "batch_meta": "Vlog 叙事 · 10s×3 · FB601 · 12/26 13:07",
+  "export_dir_initially_empty": true,
+  "hover_opacity_before": "0",
+  "hover_pointer_events_before": "none",
+  "hover_opacity_after": "1",
+  "hover_pointer_events_after": "auto",
+  "card_action_titles": [
+    "下载 MP4",
+    "下载剪辑报告"
+  ],
+  "thumb_box": {
+    "x": 330,
+    "y": 229.953125,
+    "width": 206,
+    "height": 366.21875
+  },
+  "actions_box": {
+    "x": 340,
+    "y": 552.171875,
+    "width": 78,
+    "height": 34
+  },
+  "duration_box": {
+    "x": 488.5625,
+    "y": 563.171875,
+    "width": 37.4375,
+    "height": 23
+  },
+  "actions_inside_thumb": true,
+  "actions_at_thumb_bottom_left": true,
+  "actions_bottom_aligned_with_duration": true,
+  "actions_clear_of_duration": true,
+  "actions_in_body": 0,
+  "hover_opacity_after_leave": "0",
+  "dialog_title_for_batch": "导出成片到磁盘",
+  "dialog_rule": "款号文件夹/tiktok账户_时间戳.mp4",
+  "dialog_chips": [
+    "款号\nFB601",
+    "账户\n@demo_creator",
+    "可导出\n3 条"
+  ],
+  "dialog_preview_before_path": "<导出目录>\\FB601\\",
+  "dialog_preview_after_path": "C:\\MashCutPublic\\_scratch\\ui_export_out\\FB601\\",
+  "dialog_preview_files": [
+    "demo_creator_20261226_130753.mp4",
+    "demo_creator_20261226_130754.mp4",
+    "demo_creator_20261226_130757.mp4"
+  ],
+  "first_export_toast": "已导出 3 条到 C:\\MashCutPublic\\_scratch\\ui_export_out\\FB601",
+  "exported_files": [
+    "demo_creator_20261226_130753.mp4",
+    "demo_creator_20261226_130754.mp4",
+    "demo_creator_20261226_130757.mp4"
+  ],
+  "exported_relative": [
+    "FB601/demo_creator_20261226_130753.mp4",
+    "FB601/demo_creator_20261226_130754.mp4",
+    "FB601/demo_creator_20261226_130757.mp4"
+  ],
+  "export_bytes_equal_internal": true,
+  "second_export_opened_dialog": false,
+  "second_export_toast": "已导出 3 条到 C:\\MashCutPublic\\_scratch\\ui_export_out\\FB601",
+  "reExport_file_count": 3,
+  "download_filename": "demo_creator_20261226_130753.mp4",
+  "download_matches_export": true,
+  "download_bytes_equal_internal": true,
+  "report_filename": "demo_creator_20261226_130753-剪辑报告.json",
+  "report_matches_video_stem": true,
+  "report_is_json": true,
+  "focus_opacity": "1",
+  "settings_export_dir": "C:\\MashCutPublic\\_scratch\\ui_export_out",
+  "settings_export_buttons": [
+    "更改导出目录",
+    "打开导出文件夹",
+    "打开成片文件夹"
+  ],
+  "dialog_title_from_settings": "设置导出目录",
+  "dialog_submit_from_settings": "保存导出目录",
+  "dialog_prefilled_from_settings": "C:\\MashCutPublic\\_scratch\\ui_export_out",
+  "desktop_overflow": -10,
+  "mobile_opacity": "1",
+  "mobile_overflow": 0,
+  "batch_action_order": [
+    "再生成",
+    "导出",
+    "删除"
+  ],
+  "export_box": {
+    "x": 1055,
+    "y": 178.953125,
+    "width": 73,
+    "height": 36
+  },
+  "delete_box": {
+    "x": 1136,
+    "y": 178.953125,
+    "width": 73,
+    "height": 36
+  },
+  "delete_is_next_to_export": true,
+  "delete_confirm_message": "删除批次「Vlog 叙事」？\n该批次的 3 条成片缓存、封面、剪辑报告及导出记录会一并删除；已导出到磁盘的文件和素材库不受影响。",
+  "delete_toast": "已删除批次「Vlog 叙事」及 3 条缓存成片。",
+  "outputs_after_delete": "还没有成片\n\n导入素材并生成后，可在此预览和下载。",
+  "nav_output_count_after_delete": "0",
+  "batches_remaining_in_db": 0,
+  "variants_remaining_in_db": 0,
+  "export_records_remaining_in_db": 0,
+  "internal_batch_dir_removed": true,
+  "exported_files_survive_batch_delete": true,
+  "console_errors": [],
+  "page_errors": [],
+  "expected_download_aborts": [
+    "GET http://127.0.0.1:33626/api/variants/var_b7fd002810fe/video?download=1 :: net::ERR_ABORTED",
+    "GET http://127.0.0.1:33626/api/variants/var_b7fd002810fe/manifest :: net::ERR_ABORTED"
+  ],
+  "failed_requests": [],
+  "screenshots": [
+    "32-outputs-actions-hidden.png",
+    "33-outputs-actions-hover.png",
+    "34-export-dialog.png",
+    "35-export-dialog-filled.png",
+    "36-export-success.png",
+    "37-settings-export-directory.png",
+    "38-export-directory-settings-mode.png",
+    "39-outputs-mobile.png",
+    "40-outputs-batch-delete.png",
+    "41-outputs-after-batch-delete.png"
+  ],
+  "status": "passed"
+}
