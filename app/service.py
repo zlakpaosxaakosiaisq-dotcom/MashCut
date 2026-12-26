@@ -677,6 +677,10 @@ def set_sources_category(ctx: AppContext, source_ids: list[str], category_id: st
 def discover_videos(ctx: AppContext, text: str, confirmed: bool) -> dict[str, Any]:
     """Read a bound profile's recent videos, or normalize up to 50 direct inputs.
 
+    Empty input defaults to the active account's own TikTok profile, so the
+    read button works without pasting a URL.  Non-empty input keeps the
+    explicit profile / video link / video ID rules.
+
     Nothing is downloaded or added to the library here. The returned discovery
     is a display-only selection surface; only an explicit save creates sources.
     """
@@ -688,7 +692,7 @@ def discover_videos(ctx: AppContext, text: str, confirmed: bool) -> dict[str, An
     if not ctx.env.can_download:
         raise UserFacingError("未检测到 yt-dlp，无法读取或下载 TikTok 视频。请先安装，或使用本地原片导入。")
     handle = account["handle"]
-    parsed = catalog.parse_scan_input(text)
+    parsed = catalog.parse_scan_input(text, default_handle=handle)
 
     if parsed.profiles:
         profile_handle, profile_url = parsed.profiles[0]

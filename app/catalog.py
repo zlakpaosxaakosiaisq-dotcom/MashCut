@@ -79,14 +79,19 @@ def profile_from_url(url: str) -> tuple[str, str] | None:
     return handle, canonical_profile_url(handle)
 
 
-def parse_scan_input(text: str) -> ScanInput:
+def parse_scan_input(text: str, default_handle: str = "") -> ScanInput:
     """Parse a profile URL, a mix of video URLs, or bare numeric video IDs.
 
     Profile URLs are kept separate because they trigger a playlist read; video
-    URLs and IDs are already enough to build a selection list.
+    URLs and IDs are already enough to build a selection list.  When the input
+    is empty, ``default_handle`` (the bound account) selects that account's
+    own profile so an empty paste box reads the current account by default.
     """
     value = (text or "").strip()
     if not value:
+        handle = normalize_handle(default_handle or "") if default_handle else ""
+        if handle:
+            return ScanInput(profiles=[(handle, canonical_profile_url(handle))])
         raise UserFacingError("请粘贴 TikTok 账号主页、视频链接或视频 ID。")
     if len(value) > MAX_SCAN_INPUT:
         raise UserFacingError("粘贴内容过长，请一次最多读取 50 条视频。")

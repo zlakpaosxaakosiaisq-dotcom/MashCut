@@ -139,13 +139,13 @@
           <div class="import-box" id="importBox">
             <div class="import-top">
               <span class="import-label">URL / ID</span>
-              <span class="import-tip">最多 50 条</span>
+              <span class="import-tip" id="importTip">最多 50 条</span>
               <span class="import-account" id="importAccountTag" hidden>
                 <strong id="importAccountHandle">—</strong>
                 <button type="button" data-action="toggle-account-switcher" aria-haspopup="menu" aria-controls="accountSwitcher">切换</button>
               </span>
             </div>
-            <textarea id="urlInput" rows="3" spellcheck="false" placeholder="https://www.tiktok.com/@你的账号&#10;或每行一条链接 / ID" aria-label="TikTok 账号主页、视频链接或视频 ID"></textarea>
+            <textarea id="urlInput" rows="3" spellcheck="false" placeholder="留空读取当前账号主页&#10;或粘贴主页链接 / 每行一条视频链接或 ID" aria-label="TikTok 账号主页、视频链接或视频 ID（留空读取当前账号主页）"></textarea>
             <div class="import-actions">
               <label class="check-label">
                 <input type="checkbox" id="rightsCheck">

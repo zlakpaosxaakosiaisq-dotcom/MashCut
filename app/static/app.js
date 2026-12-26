@@ -449,7 +449,13 @@
     urlInput.disabled = urlBlocked;
     urlInput.placeholder = !handle
       ? "先绑定账号，再粘贴链接或 ID…"
-      : (!state.env.can_download ? "未检测到 yt-dlp，请本地导入" : "https://www.tiktok.com/@你的账号\n或每行一条链接 / ID");
+      : (!state.env.can_download
+        ? "未检测到 yt-dlp，请本地导入"
+        : `留空读取当前账号 @${handle} 的主页\n或粘贴主页链接 / 每行一条视频链接或 ID`);
+    const importTip = $("#importTip");
+    if (importTip) {
+      importTip.textContent = handle && state.env.can_download ? "留空读当前账号 · 最多 50 条" : "最多 50 条";
+    }
   }
 
   function accountMeta(account) {
@@ -1843,7 +1849,11 @@
     urlBtn.disabled = urlBlocked;
     urlBtn.classList.toggle("loading", ui.submittingUrls);
     urlBtn.textContent = ui.submittingUrls ? "正在读取…" : "读取视频";
-    urlBtn.title = !handle ? "请先添加原账号" : (!state.env.can_download ? "未检测到 yt-dlp，请本地导入" : "");
+    urlBtn.title = !handle
+      ? "请先添加原账号"
+      : (!state.env.can_download
+        ? "未检测到 yt-dlp，请本地导入"
+        : `留空时读取当前账号 @${handle} 的主页（https://www.tiktok.com/@${handle}）`);
     const localBtn = $("#localImportBtn");
     localBtn.disabled = ui.uploading;
     localBtn.classList.toggle("loading", ui.uploading);
@@ -1928,11 +1938,9 @@
     }
     const input = $("#urlInput");
     const text = input.value.trim();
-    if (!text) {
-      toast("请粘贴链接或 ID。", "error");
-      input.focus();
-      return;
-    }
+    // 留空不报错：后端会默认读取当前绑定账号自己的 TikTok 主页。
+    const useDefaultProfile = !text;
+    const handle = activeAccount()?.handle || state.settings.handle || "";
     if (!$("#rightsCheck").checked) {
       toast("请勾选授权确认。", "error");
       $("#rightsCheck").focus();
@@ -1952,7 +1960,9 @@
       ui.discoveryCategoryId = "";
       input.value = "";
       await refresh({ silent: true });
-      toast(`读取到 ${result.total} 条，请勾选保存。`);
+      toast(useDefaultProfile
+        ? `已读取当前账号 @${handle} 的 ${result.total} 条视频，请勾选保存。`
+        : `读取到 ${result.total} 条，请勾选保存。`);
       window.setTimeout(() => $("#discoveryPanel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
     } catch (error) {
       toast(error.message, "error");

@@ -90,6 +90,25 @@ class ScanInputTests(unittest.TestCase):
         with self.assertRaises(UserFacingError):
             catalog.parse_scan_input("https://example.com/@my_shop")
 
+    def test_blank_input_defaults_to_the_bound_profile(self):
+        for text in ("", "   ", "\n\t  \n"):
+            parsed = catalog.parse_scan_input(text, default_handle="@my_shop")
+            self.assertEqual(parsed.profiles, [("my_shop", "https://www.tiktok.com/@my_shop")])
+            self.assertEqual(parsed.video_urls, [])
+            self.assertEqual(parsed.raw_ids, [])
+
+        # Without a bound account the parser still asks for explicit input.
+        with self.assertRaises(UserFacingError) as caught:
+            catalog.parse_scan_input("   ")
+        self.assertIn("请粘贴", caught.exception.message)
+
+    def test_explicit_input_ignores_the_default_profile(self):
+        parsed = catalog.parse_scan_input("7412345678901234567", default_handle="my_shop")
+        self.assertFalse(parsed.profiles)
+        self.assertEqual(parsed.raw_ids, ["7412345678901234567"])
+        with self.assertRaises(UserFacingError):
+            catalog.parse_scan_input("not a video", default_handle="my_shop")
+
 
 class ProfileReadTests(unittest.TestCase):
     def setUp(self):
@@ -127,6 +146,60 @@ class ProfileReadTests(unittest.TestCase):
             with self.assertRaises(catalog.DownloadError) as caught:
                 catalog.list_profile_videos(self.ctx, "my_shop")
         self.assertIn("需要登录或验证", caught.exception.message)
+
+    def test_empty_input_reads_the_current_account_profile(self):
+        first = service.add_account(self.ctx, "first_shop")
+        second = service.add_account(self.ctx, "second_shop")
+        entries = [
+            {
+                "video_id": "8300000000000000001",
+                "url": "https://www.tiktok.com/@second_shop/video/8300000000000000001",
+                "title": "当前账号原片",
+                "duration": 9.5,
+                "uploader": "second_shop",
+            }
+        ]
+        with mock.patch.object(catalog, "list_profile_videos", return_value=entries) as read:
+            result = service.discover_videos(self.ctx, "  \n\t ", True)
+        read.assert_called_once_with(self.ctx, "second_shop", catalog.MAX_DISCOVERY_VIDEOS)
+        self.assertEqual((result["kind"], result["total"]), ("profile", 1))
+        state = service.build_state(self.ctx)
+        self.assertEqual(state["discovery"]["input_kind"], "profile")
+        self.assertEqual(state["discovery"]["handle"], "second_shop")
+        self.assertEqual(state["discovery"]["source_url"], "https://www.tiktok.com/@second_shop")
+        self.assertEqual(state["discovery"]["entries"][0]["video_id"], "8300000000000000001")
+        self.assertEqual(state["sources"], [])
+        self.assertEqual(
+            self.ctx.db.query_one("SELECT account_id FROM discoveries WHERE id=?", (result["discovery_id"],))["account_id"],
+            second["id"],
+        )
+
+        # Switching the current account switches the default profile target.
+        service.activate_account(self.ctx, first["id"])
+        with mock.patch.object(catalog, "list_profile_videos", return_value=entries) as read:
+            result = service.discover_videos(self.ctx, "", True)
+        read.assert_called_once_with(self.ctx, "first_shop", catalog.MAX_DISCOVERY_VIDEOS)
+        state = service.build_state(self.ctx)
+        self.assertEqual(state["discovery"]["handle"], "first_shop")
+        self.assertEqual(state["discovery"]["source_url"], "https://www.tiktok.com/@first_shop")
+        self.assertEqual(
+            self.ctx.db.query_one("SELECT account_id FROM discoveries WHERE id=?", (result["discovery_id"],))["account_id"],
+            first["id"],
+        )
+        self.assertEqual(self.ctx.db.query("SELECT * FROM sources"), [])
+
+    def test_empty_default_still_requires_confirmation_and_an_account(self):
+        with mock.patch.object(catalog, "list_profile_videos") as read:
+            with self.assertRaises(UserFacingError) as caught:
+                service.discover_videos(self.ctx, "", True)
+            self.assertIn("原账号", caught.exception.message)
+            read.assert_not_called()
+        service.add_account(self.ctx, "my_shop")
+        with mock.patch.object(catalog, "list_profile_videos") as read:
+            with self.assertRaises(UserFacingError) as caught:
+                service.discover_videos(self.ctx, "", False)
+            self.assertIn("确认", caught.exception.message)
+            read.assert_not_called()
 
     def test_discover_does_not_save_until_selected_and_handles_retry(self):
         account = service.add_account(self.ctx, "my_shop")
@@ -533,6 +606,25 @@ class CatalogApiTests(unittest.TestCase):
         self.assertIn("确认", payload["error"])
         status, payload = self.request("POST", "/api/discoveries", {"text": "not a video", "confirm": True})
         self.assertEqual(status, 400)
+
+        # An empty paste box is a valid request: it reads the active account's
+        # own profile URL instead of failing validation.
+        profile_entry = {
+            "video_id": "8300000000000000001",
+            "url": "https://www.tiktok.com/@my_shop/video/8300000000000000001",
+            "title": "主页原片",
+            "duration": 9.5,
+            "uploader": "my_shop",
+        }
+        with mock.patch.object(catalog, "list_profile_videos", return_value=[profile_entry]) as read:
+            status, payload = self.request("POST", "/api/discoveries", {"text": "   ", "confirm": True})
+        self.assertEqual(status, 200, payload)
+        self.assertEqual((payload["kind"], payload["total"]), ("profile", 1))
+        read.assert_called_once_with(self.ctx, "my_shop", catalog.MAX_DISCOVERY_VIDEOS)
+        status, state = self.request("GET", "/api/state")
+        self.assertEqual(status, 200)
+        self.assertEqual(state["discovery"]["source_url"], "https://www.tiktok.com/@my_shop")
+        self.assertEqual(state["discovery"]["entries"][0]["video_id"], "8300000000000000001")
 
 
 class BatchCategoryApiTests(unittest.TestCase):
